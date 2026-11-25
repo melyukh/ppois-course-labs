@@ -1,0 +1,2 @@
+class SiteWorkNotAllowedError(Exception):
+    pass
