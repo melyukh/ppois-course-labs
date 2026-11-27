@@ -1,5 +1,5 @@
 from typing import Protocol, List
-from lab2.source.dataclasses.Certificate import Certificate
+from lab2.source.models.safety.Certificate import Certificate
 from lab2.source.enums.CertificateKind import CertificateKind
 from datetime import date
 

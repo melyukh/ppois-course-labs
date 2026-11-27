@@ -1,5 +1,5 @@
 from typing import Protocol, List
-from lab2.source.dataclasses.Shift import Shift
+from lab2.source.models.construction.Shift import Shift
 
 class ISchedulable(Protocol):
     @property
@@ -24,7 +24,7 @@ class ISchedulable(Protocol):
         """Добавить смену в расписание"""
         ...
 
-    def remove_shift(self) -> None:
+    def remove_shift(self, shift: Shift) -> None:
         """Убрать смену из расписания"""
         ...
 
@@ -40,11 +40,11 @@ class ISchedulable(Protocol):
         """Отменить смену окончательно"""
         ...
 
-    def is_availabile(self, period) -> bool:
+    def is_available(self, period) -> bool:
         """Возвращает статус на период"""
         ...
 
-    def _has_confilct(self, shift: Shift) -> bool:
+    def _has_conflict(self, shift: Shift) -> bool:
         """Возвращает наличие конфликта смены с настоящим графиком"""
         ...
 

@@ -1,5 +1,5 @@
 from typing import Protocol, List
-from lab2.source.dataclasses.Payment import Payment
+from lab2.source.models.finance.Payment import Payment
 
 class IPayable(Protocol):
     """Получатель выплат: кому и сколько должны."""
@@ -31,16 +31,12 @@ class IPayable(Protocol):
         ...
 
     # --- поведение ---
-    def calculate_payment(self) -> float:
-        """Сумма к выплате по условиям конкретного получателя."""
+    def receive_payment(self, payment: Payment) -> None:
+        """Добавляет в историю платеж или изменяет статус платежа"""
         ...
 
-    def accrue_amount(self, amount: float) -> None:
-        """Начислить сумму. При некорректной сумме бросает исключение."""
-        ...
-
-    def pay(self, amount: float) -> None:
-        """Выплатить сумму. Нельзя платить больше задолженности."""
+    def register_accrual(self, amount: float) -> None:
+        """Увеличивает начисленное"""
         ...
 
     def get_payment_history(self) -> List[Payment]:
