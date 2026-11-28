@@ -1,0 +1,2 @@
+class InvalidContractStateError(Exception):
+    pass
