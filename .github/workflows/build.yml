@@ -130,3 +130,44 @@ jobs:
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  build-lab3:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create zip archive
+        working-directory: lab3
+        run: |
+          mkdir -p ../dist
+          zip -r ../dist/lab3-${{ github.sha }}.zip . \
+            -x "*.git*" \
+            -x "*__pycache__*" \
+            -x "*.pytest_cache*" \
+            -x "*.pyc" \
+            -x "*coverage.xml" \
+            -x "*htmlcov*" \
+            -x "tests/*" \
+            -x "*/tests/*" \
+            -x "conftest.py" \
+            -x "pytest.ini" \
+            -x ".coveragerc"
+
+      - name: Upload archive as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab3-build-${{ github.sha }}
+          path: dist/lab3-${{ github.sha }}.zip
+          retention-days: 30
+
+      - name: Create GitHub Release with archive
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-la3-${{ github.run_number }}
+          name: "Lab 3 build #${{ github.run_number }}"
+          files: dist/lab3-${{ github.sha }}.zip
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
