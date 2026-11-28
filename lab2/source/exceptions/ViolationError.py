@@ -1,0 +1,2 @@
+class ViolationAlreadyResolvedError(Exception):
+    pass

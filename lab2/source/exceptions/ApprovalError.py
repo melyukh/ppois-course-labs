@@ -1,0 +1,2 @@
+class InvalidApprovalStateError(Exception):
+    pass
